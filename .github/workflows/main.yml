@@ -1,9 +1,10 @@
 name: Run BitsLogic Content Agent
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
   schedule:
-    # Runs daily at 06:00 AM Nepal Time (00:15 UTC)
     - cron: '15 0 * * *'
 
 jobs:
@@ -21,15 +22,13 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Create .env from Secrets
-        run: |
-          echo "GEMINI_API_KEY=${{ secrets.GEMINI_API_KEY }}" >> .env
-          echo "YT_API_KEY=${{ secrets.YT_API_KEY }}" >> .env
-          echo "YT_CLIENT_ID=${{ secrets.YT_CLIENT_ID }}" >> .env
-          echo "YT_CLIENT_SECRET=${{ secrets.YT_CLIENT_SECRET }}" >> .env
-          echo "TELEGRAM_BOT_TOKEN=${{ secrets.TELEGRAM_BOT_TOKEN }}" >> .env
-          echo "TELEGRAM_CHAT_ID=${{ secrets.TELEGRAM_CHAT_ID }}" >> .env
-
       - name: Run Content Planner
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: node agent.mjs plan
-        l
+        
